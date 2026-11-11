@@ -26,7 +26,7 @@ module.exports = {
                     loader: "css-loader",
                     options: {
                         sourceMap: true,
-                        esModule: false, 
+                        esModule: false,
                         modules: {
                         localIdentName: "[name]__[local]___[hash:base64:5]",
                         },

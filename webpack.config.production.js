@@ -54,7 +54,7 @@ module.exports = {
                 include: path.resolve(__dirname, "app"),
                 use: [MiniCssExtractPlugin.loader, "css-loader"],
             },
-        ],  
+        ],
     },
 
     plugins: [
@@ -62,7 +62,7 @@ module.exports = {
         new MiniCssExtractPlugin({
             filename: "style.[contenthash].css",
         }),
-    ],  
+    ],
 
     optimization: {
         splitChunks: {

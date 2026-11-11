@@ -34,10 +34,10 @@
     color: #555;
     border-top: none;
     border-right: none;
-    border-bottom: 1px solid rgb(102, 102, 102);
+    border-bottom: 1px solid rgb(102 102 102);
     border-left: none;
     border-image: initial;
-    outline-width: 0px;
+    outline-width: 0;
     width: 100%;
 }
 

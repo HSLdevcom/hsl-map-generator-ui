@@ -49,6 +49,9 @@ export default class RouteMapConfigurator extends Component {
     }
 
     render() {
+        const targetDate = this.props.config
+            ? moment(this.props.config.target_date).format("DD.MM.YYYY")
+            : "";
         let statusColor = "#DDD";
         let statusText = "Hakee";
 
@@ -88,13 +91,7 @@ export default class RouteMapConfigurator extends Component {
                         style={{backgroundColor: statusColor}}>
                         {statusText}
                     </div>
-                    <div>
-                        {this.props.config
-                            ? moment(this.props.config.target_date).format(
-                                  "DD.MM.YYYY"
-                              )
-                            : ""}
-                    </div>
+                    <div>{targetDate}</div>
                 </div>
                 <div className={classNames(s.header, s.marginTop)}>
                     Generoi uusi poikkileikkauspäivä

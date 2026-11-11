@@ -17,6 +17,9 @@ const ZONE_SYMBOLS = [
     {value: "E"}
 ];
 
+const parseRouteFilter = (value) =>
+    value !== "" ? value.split(",").map((id) => id.trim()) : [];
+
 export default class RouteMapConfigurator extends Component {
     constructor(props) {
         super(props);
@@ -181,11 +184,7 @@ export default class RouteMapConfigurator extends Component {
                                 value={routeFilter.join(",")}
                                 onChange={(e) =>
                                     setRouteFilter(
-                                        e.target.value !== ""
-                                            ? e.target.value
-                                                  .split(",")
-                                                  .map((id) => id.trim())
-                                            : []
+                                        parseRouteFilter(e.target.value)
                                     )
                                 }
                                 placeholder="joreId1,joreId2"

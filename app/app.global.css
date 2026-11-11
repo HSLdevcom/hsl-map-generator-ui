@@ -9,7 +9,7 @@ body {
     width: 100%;
     margin: 0;
     background-color: #333;
-    font-family: Nunito, Arial, Helvetica, Helvetica Neue, sans-serif;
+    font-family: Nunito, Arial, Helvetica, "Helvetica Neue", sans-serif;
     overflow-y: hidden;
 }
 

@@ -33,7 +33,7 @@
     top: 60px;
     padding: 20px;
     z-index: 2;
-    box-shadow: 3px 5px 5px rgba(80, 80, 80, 0.4);
+    box-shadow: 3px 5px 5px rgb(80 80 80 / 40%);
 }
 
 .inputRow {

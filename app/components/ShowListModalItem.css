@@ -51,9 +51,9 @@
 
 .pill {
     border-radius: 10px;
-    padding: 0px 16px;
+    padding: 0 16px;
     font-size: 10px;
     margin-left: 10px;
     margin-bottom: 19px;
-    box-shadow: 0px 0px 1px black;
+    box-shadow: 0 0 1px black;
 }
