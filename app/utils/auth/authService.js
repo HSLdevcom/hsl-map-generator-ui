@@ -1,4 +1,5 @@
 import regeneratorRuntime from "regenerator-runtime"; // eslint-disable-line
+import config from "../../config";
 
 const RequestMethod = {
     GET: "GET",
@@ -13,8 +14,7 @@ const Endpoint = {
     LOGOUT: "/logout"
 };
 
-const BACKEND_API_URL =
-    process.env.API_URL || "https://kartat.hsl.fi/routemap-api";
+const BACKEND_API_URL = config.API_URL || "https://kartat.hsl.fi/routemap-api";
 
 const sendRequest = async (method, requestBody) => {
     try {

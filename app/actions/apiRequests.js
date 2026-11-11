@@ -2,6 +2,7 @@ import {saveAs} from "file-saver";
 import CancelablePromise from "cancelable-promise";
 import moment from "moment";
 import urljoin from "url-join";
+import config from "../config";
 
 import {styleFromLayers, createMapOptions} from "../utils/map-utils";
 
@@ -24,7 +25,7 @@ export const generateImage = () => (dispatch, getState) => {
 
     const cancelablePromise = new CancelablePromise((resolve) => {
         resolve(
-            fetch(urljoin(process.env.GENERATE_API_URL, "generateImage"), {
+            fetch(urljoin(config.GENERATE_API_URL, "generateImage"), {
                 method: "POST",
                 mode: "cors",
                 headers: new Headers({

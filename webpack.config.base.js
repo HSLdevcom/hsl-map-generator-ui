@@ -25,6 +25,21 @@ class MaplibreWorkerAssetsPlugin {
     }
 }
 
+// Default runtime config: empty, so the values baked in from .env are used. The container
+// overwrites dist/config.js at start-up (scripts/generateConfig.js).
+class RuntimeConfigPlugin {
+    apply(compiler) {
+        compiler.hooks.thisCompilation.tap("RuntimeConfig", (compilation) => {
+            compilation.emitAsset(
+                "config.js",
+                new webpack.sources.RawSource(
+                    "window.MapGeneratorConfig = window.MapGeneratorConfig || {};\n"
+                )
+            );
+        });
+    }
+}
+
 module.exports = {
     context: __dirname,
 
@@ -93,5 +108,6 @@ module.exports = {
         new HtmlWebpackPlugin({ template: "index.ejs" }),
         new Dotenv({ systemvars: true }),
         new MaplibreWorkerAssetsPlugin(),
+        new RuntimeConfigPlugin(),
     ],
 };

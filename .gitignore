@@ -40,3 +40,7 @@ main.js.map
 area-maps
 route-maps
 .env.local
+
+# test reports
+lcov.info
+junit.xml

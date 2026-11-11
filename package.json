@@ -10,10 +10,16 @@
         "clean": "rimraf dist",
         "bundle": "cross-env NODE_ENV=production webpack --config webpack.config.production.js",
         "bundle:dev": "cross-env NODE_ENV=development webpack --config webpack.config.development.js",
-        "build": "yarn clean && yarn lint && yarn bundle",
-        "build:dev": "yarn clean && yarn lint && yarn bundle:dev",
+        "build": "npm run clean && npm run lint && npm run bundle",
+        "build:dev": "npm run clean && npm run lint && npm run bundle:dev",
         "start": "cross-env NODE_ENV=development webpack serve --config webpack.config.development.js --port 3000",
-        "serve": "serve -l 3000 dist"
+        "serve": "serve -l 3000 dist",
+        "lint:check": "eslint app scripts --max-warnings=0",
+        "lint:mega": "npx --yes mega-linter-runner@9 --flavor all --release v9.6.0",
+        "lint:mega:fix": "npx --yes mega-linter-runner@9 --flavor all --release v9.6.0 --fix",
+        "lint:mega:changed": "npx --yes mega-linter-runner@9 --flavor all --release v9.6.0 -e VALIDATE_ALL_CODEBASE=false",
+        "test:unit": "node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info --test-reporter=junit --test-reporter-destination=junit.xml \"test/**/*.test.mjs\"",
+        "check-and-build": "npm run lint:check && npm run test:unit && npm run build"
     },
     "repository": {
         "type": "git",
@@ -62,7 +68,7 @@
         "redux-devtools-log-monitor": "^1.0.11",
         "redux-logger": "^3.0.6",
         "rimraf": "^2.5.4",
-        "serve": "^13.0.2",
+        "serve": "^14.2.7",
         "style-loader": "^4",
         "uuid": "^13.0.0",
         "webpack": "^5",
@@ -74,13 +80,13 @@
         "@types/react": "^16",
         "cancelable-promise": "^2.2.0",
         "classnames": "^2.2.3",
-        "dotenv-webpack": "^1.7.0",
+        "dotenv-webpack": "^8.1.1",
         "file-saver": "^2.0.5",
         "history": "^5.0.0",
         "hsl-map-style": "hsldevcom/hsl-map-style#master",
         "immutability-helper": "^3.1.1",
         "immutable": "^4.3.9",
-        "lodash": "^4.17.19",
+        "lodash": "^4.18.1",
         "maplibre-gl": "6.4.1",
         "memoizee": "^0.4.11",
         "moment": "^2.30.1",
@@ -99,32 +105,60 @@
         "url-join": "^1.1.0",
         "webfontloader": "^1.6.22"
     },
-    "resolutions": {
+    "engines": {
+        "node": ">=24"
+    },
+    "overrides": {
         "minimatch": "3.1.5",
         "cross-spawn": "7.0.6",
         "semver": "7.7.3",
-        "systeminformation": "5.31.7",
+        "systeminformation": "5.33.19",
         "serve-handler": "6.1.7",
         "terser-webpack-plugin": "5.4.0",
         "flatted": "3.4.2",
         "path-to-regexp": "0.1.13",
         "picomatch": "4.0.4",
-        "lodash": "4.18.1",
-        "brace-expansion": "1.1.18",
-        "shell-quote": "1.9.0",
+        "lodash": "$lodash",
+        "brace-expansion": "1.1.21",
+        "shell-quote": "1.12.0",
         "websocket-driver": "0.7.5",
-        "immutable": "4.3.9",
+        "immutable": "$immutable",
         "browserslist": "4.28.7",
-        "fast-uri": "3.1.6",
+        "fast-uri": "3.1.9",
         "form-data": "4.0.6",
         "nanoid": "3.3.18",
         "postcss": "8.5.23",
         "tmp": "0.2.7",
         "ws": "8.21.0",
         "@babel/plugin-transform-modules-systemjs": "7.29.4",
-        "eslint/js-yaml": "3.15.2"
+        "eslint": {
+            "js-yaml": "3.15.2"
+        },
+        "@material-ui/core": {
+            "react": "$react",
+            "react-dom": "$react-dom"
+        },
+        "react-day-picker": {
+            "react": "$react"
+        },
+        "@babel/eslint-parser": {
+            "eslint": "$eslint"
+        },
+        "redux-devtools": {
+            "react": "$react"
+        },
+        "redux-devtools-dock-monitor": {
+            "react": "$react"
+        },
+        "redux-devtools-log-monitor": {
+            "react": "$react"
+        },
+        "ajv@^6": "6.15.0",
+        "compression": "^1.8.2"
     },
-    "engines": {
-        "node": ">=22 <23"
+    "allowScripts": {
+        "cypress": true,
+        "core-js": false,
+        "es5-ext": false
     }
 }

@@ -1,6 +1,7 @@
 import memoize from "memoizee";
 import moment from "moment";
 import hslMapStyle from "hsl-map-style";
+import config from "../config";
 import {
     mapSelectionToTileScale,
     mapSelectionToPixelSize,
@@ -50,12 +51,12 @@ const parseRouteFilterIds = (routeFilter, useJoreId) => {
 export const styleFromLayers = memoize(
     (layers, date, routeFilter, useJoreId) => {
         const style = hslMapStyle.generateStyle({
-            sourcesUrl: process.env.DIGITRANSIT_URL,
+            sourcesUrl: config.DIGITRANSIT_URL,
             queryParams: [
                 {
-                    url: process.env.DIGITRANSIT_URL,
+                    url: config.DIGITRANSIT_URL,
                     name: "digitransit-subscription-key",
-                    value: process.env.DIGITRANSIT_APIKEY
+                    value: config.DIGITRANSIT_APIKEY
                 }
             ],
             components: mapLayers(layers),

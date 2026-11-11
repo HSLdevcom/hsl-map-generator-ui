@@ -1,4 +1,6 @@
-const {API_URL} = process.env;
+import config from "../config";
+
+const {API_URL} = config;
 
 function getJson(path) {
     const options = {credentials: "include"};

@@ -1,6 +1,15 @@
 .git
+.github
 .gitignore
 .gitattributes
 node_modules
 dist
 .env
+.env*.local
+cypress
+test
+coverage
+lcov.info
+junit.xml
+AGENTS.md
+CLAUDE.md

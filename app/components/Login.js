@@ -3,6 +3,7 @@
 import React from "react";
 import {withStyles} from "@material-ui/core/styles";
 import Tooltip from "@material-ui/core/Tooltip";
+import config from "../config";
 import styles from "./Login.css";
 import InfoIcon from "./icons/InfoIcon";
 import LoginIcon from "./icons/LoginIcon";
@@ -21,7 +22,7 @@ const LightTooltip = withStyles((theme) => ({
 
 const openLoginForm = () => {
     window.location.replace(
-        `${process.env.REACT_APP_LOGIN_PROVIDER_URI}/openid/auth?client_id=${process.env.REACT_APP_CLIENT_ID}&redirect_uri=${process.env.REACT_APP_REDIRECT_URI}&response_type=code&scope=email+https://oneportal.trivore.com/scope/groups.readonly`
+        `${config.LOGIN_PROVIDER_URI}/openid/auth?client_id=${config.CLIENT_ID}&redirect_uri=${config.REDIRECT_URI}&response_type=code&scope=email+https://oneportal.trivore.com/scope/groups.readonly`
     );
 };
 
@@ -33,7 +34,7 @@ const LoginComponent = () => {
                     title={
                         <React.Fragment>
                             Käytä nimiavaruuteen kirjattua tunnusta. <br />
-                            {`Nimiavaruus: ${process.env.NAMESPACE}`}
+                            {`Nimiavaruus: ${config.NAMESPACE}`}
                         </React.Fragment>
                     }
                     placement="right-end">

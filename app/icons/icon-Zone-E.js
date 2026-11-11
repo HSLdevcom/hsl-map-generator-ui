@@ -8,8 +8,7 @@ const EZone = (props) => (
             viewBox="0 0 36 36"
             version="1.1"
             xmlns="http://www.w3.org/2000/svg"
-            xlink="http://www.w3.org/1999/xlink"
-        >
+            xlink="http://www.w3.org/1999/xlink">
             <title>icon-Zone-E-v2</title>
             <desc>Created with Sketch.</desc>
             <defs />
@@ -18,8 +17,7 @@ const EZone = (props) => (
                 stroke="none"
                 strokeWidth="1"
                 fill="none"
-                fillRule="evenodd"
-            >
+                fillRule="evenodd">
                 <g id="icon-Zone-E-v2">
                     <path
                         d="M36,18.00096 C36,27.94176 27.9408,36.00096 18,36.00096 C8.0592,36.00096 0,27.94176 0,18.00096 C0,8.05776 8.0592,0.00096 18,0.00096 C27.9408,0.00096 36,8.05776 36,18.00096"
