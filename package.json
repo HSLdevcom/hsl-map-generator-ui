@@ -85,7 +85,7 @@
         "history": "^5.0.0",
         "hsl-map-style": "hsldevcom/hsl-map-style#master",
         "immutability-helper": "^3.1.1",
-        "immutable": "^4.3.9",
+        "immutable": "^5.1.9",
         "lodash": "^4.18.1",
         "maplibre-gl": "6.4.1",
         "memoizee": "^0.4.11",
