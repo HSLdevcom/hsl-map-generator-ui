@@ -80,7 +80,7 @@
         "@types/react": "^16",
         "cancelable-promise": "^2.2.0",
         "classnames": "^2.2.3",
-        "dotenv-webpack": "^8.1.1",
+        "dotenv-webpack": "^9.0.0",
         "file-saver": "^2.0.5",
         "history": "^5.0.0",
         "hsl-map-style": "hsldevcom/hsl-map-style#master",
