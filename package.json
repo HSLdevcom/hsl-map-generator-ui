@@ -96,7 +96,7 @@
         "react-dom": "18.2.0",
         "react-map-gl": "^5.0.10",
         "react-modal": "^3.9.1",
-        "react-redux": "~7",
+        "react-redux": "~9",
         "redux": "^4.2.1",
         "redux-thunk": "^2.1.0",
         "regenerator-runtime": "^0.13.5",
